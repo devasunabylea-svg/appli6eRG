@@ -1,0 +1,187 @@
+
+/* REGLAGES GENERAUX */
+:root {
+    --noir: #171717;
+    --anthracite: #353535;
+    --gris: #77716B;
+    --orange: #F07820;
+    --orange-fonce: #D2620E;
+    --blanc: #FFFFFF;
+}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(
+        160deg,
+        var(--noir) 0%,
+        var(--anthracite) 40%,
+        var(--gris) 70%,
+        var(--orange) 100%
+    );
+
+    min-height: 100vh;
+    color: var(--blanc);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 30px;
+    margin: 0;
+}
+
+h1, h2, h3 {
+    color: var(--orange);
+}
+
+/* MENU MON COMPTE */
+
+.menu-compte {
+    position: relative;
+    width: fit-content;
+    margin-left: auto;
+    text-align: left;
+}
+
+.menu-compte summary {
+    cursor: pointer;
+    color: var(--orange);
+    font-weight: bold;
+    padding: 8px 14px;
+    border: 1px solid var(--orange);
+    border-radius: 8px;
+    background-color: var(--noir);
+}
+
+.menu-liste {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    min-width: 170px;
+    background-color: var(--noir);
+    border: 1px solid var(--gris);
+    border-radius: 8px;
+    z-index: 10;
+}
+
+.menu-liste a {
+    display: block;
+    padding: 10px 14px;
+    color: var(--blanc);
+    text-decoration: none;
+}
+
+.menu-liste a:hover {
+    color: var(--orange);
+    background-color: var(--anthracite);
+}
+
+/* MENU DE NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--orange);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: white;
+}
+
+
+/* CONTENU PRINCIPAL */
+
+main {
+    max-width: 900px;
+    margin: auto;
+}
+
+section {
+    background-color: var(--anthracite);
+    border: 1px solid var(--gris);
+    padding: 25px;
+    border-radius: 12px;
+
+    /* AFFICHAGE EN GRILLE */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+section h2 {
+    grid-column: 1 / -1;
+}
+
+/* ARTICLES */
+
+
+/* ARTICLES */
+
+article {
+    background-color: var(--noir);
+    border: 1px solid var(--orange);
+    padding: 20px;
+    margin: 0;
+    border-radius: 10px;
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+article h3 {
+    color: var(--orange);
+}
+
+/* EFFET AU SURVOL */
+
+article:hover {
+    transform: translateY(-5px);
+    border-color: var(--orange);
+    box-shadow: 0 5px 15px rgba(240, 120, 32, 0.25);
+}
+
+
+/* PIED DE PAGE */
+
+footer {
+    margin-top: 40px;
+    color: var(--orange-fonce);
+    font-weight: bold;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* ADAPTATION AUX MOBILES */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    main {
+        width: 100%;
+    }
+
+    section {
+        padding: 18px;
+        grid-template-columns: 1fr;
+    }
+
+    article {
+        padding: 16px;
+    }
+
+    nav {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+}
